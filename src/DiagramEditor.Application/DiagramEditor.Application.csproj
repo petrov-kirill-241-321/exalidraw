@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../DiagramEditor.Domain/DiagramEditor.Domain.csproj" />
+  </ItemGroup>
+</Project>
