@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "elements": [
+    {"$type":"rectangle","id":"00000000-0000-4000-8000-000000000001","frame":{"x":8,"y":46,"width":184,"height":68},"cornerRadius":14,"text":"Браузер","style":{"fill":4292733951}},
+    {"$type":"rectangle","id":"00000000-0000-4000-8000-000000000002","frame":{"x":8,"y":266,"width":184,"height":68},"cornerRadius":14,"text":"Приложение","style":{"fill":4293780479}},
+    {"$type":"rectangle","id":"00000000-0000-4000-8000-000000000003","frame":{"x":258,"y":156,"width":184,"height":68},"cornerRadius":14,"text":"API","style":{"fill":4291820286}},
+    {"$type":"ellipse","id":"00000000-0000-4000-8000-000000000004","frame":{"x":518,"y":46,"width":184,"height":68},"text":"База данных","style":{"fill":4291951333}},
+    {"$type":"ellipse","id":"00000000-0000-4000-8000-000000000005","frame":{"x":518,"y":266,"width":184,"height":68},"text":"Кэш","style":{"fill":4294898631}},
+    {"$type":"rectangle","id":"00000000-0000-4000-8000-000000000006","frame":{"x":258,"y":366,"width":184,"height":68},"cornerRadius":14,"text":"Очередь задач","style":{"fill":4294959590}}
+  ],
+  "connectors": [
+    {"source":{"elementId":"00000000-0000-4000-8000-000000000001","side":"Right"},"target":{"elementId":"00000000-0000-4000-8000-000000000003","side":"Left"},"routing":"Bezier"},
+    {"source":{"elementId":"00000000-0000-4000-8000-000000000002","side":"Right"},"target":{"elementId":"00000000-0000-4000-8000-000000000003","side":"Left"},"routing":"Bezier"},
+    {"source":{"elementId":"00000000-0000-4000-8000-000000000003","side":"Right"},"target":{"elementId":"00000000-0000-4000-8000-000000000004","side":"Left"},"routing":"Bezier"},
+    {"source":{"elementId":"00000000-0000-4000-8000-000000000003","side":"Right"},"target":{"elementId":"00000000-0000-4000-8000-000000000005","side":"Left"},"routing":"Bezier"},
+    {"source":{"elementId":"00000000-0000-4000-8000-000000000003","side":"Bottom"},"target":{"elementId":"00000000-0000-4000-8000-000000000006","side":"Top"},"routing":"Straight"}
+  ]
+}

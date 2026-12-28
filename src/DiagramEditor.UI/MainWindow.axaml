@@ -64,6 +64,11 @@
               <MenuItem Header="Разгруппировать    Ctrl+Shift+G" Command="{Binding EditCommand}" CommandParameter="ungroup"/>
               <MenuItem Header="Удалить    Delete" Command="{Binding EditCommand}" CommandParameter="delete"/>
             </MenuItem>
+            <MenuItem Header="Демо">
+              <MenuItem Header="Демо 1 · Обработка заказа" Command="{Binding FileActionCommand}" CommandParameter="demo1"/>
+              <MenuItem Header="Демо 2 · Команда проекта" Command="{Binding FileActionCommand}" CommandParameter="demo2"/>
+              <MenuItem Header="Демо 3 · Архитектура сервиса" Command="{Binding FileActionCommand}" CommandParameter="demo3"/>
+            </MenuItem>
           </Menu>
           <Button Content="↶" Command="{Binding EditCommand}" CommandParameter="undo" IsEnabled="{Binding CanUndo}" ToolTip.Tip="Отменить (Ctrl+Z)" FontSize="18"/>
           <Button Content="↷" Command="{Binding EditCommand}" CommandParameter="redo" IsEnabled="{Binding CanRedo}" ToolTip.Tip="Повторить (Ctrl+Y)" FontSize="18"/>
@@ -133,12 +138,15 @@
               <StackPanel IsVisible="{Binding Inspector.IsElement}" Spacing="9">
                 <Grid ColumnDefinitions="*,10,*"><Border><StackPanel Spacing="3"><TextBlock Text="X" Classes="label"/><TextBox Text="{Binding Inspector.X, Mode=TwoWay}" /></StackPanel></Border><Border Grid.Column="2"><StackPanel Spacing="3"><TextBlock Text="Y" Classes="label"/><TextBox Text="{Binding Inspector.Y, Mode=TwoWay}" /></StackPanel></Border></Grid>
                 <Grid ColumnDefinitions="*,10,*"><Border><StackPanel Spacing="3"><TextBlock Text="Ширина" Classes="label"/><TextBox Text="{Binding Inspector.Width, Mode=TwoWay}" /></StackPanel></Border><Border Grid.Column="2"><StackPanel Spacing="3"><TextBlock Text="Высота" Classes="label"/><TextBox Text="{Binding Inspector.Height, Mode=TwoWay}" /></StackPanel></Border></Grid>
-                <StackPanel Spacing="3"><TextBlock Text="Заливка · HEX" Classes="label"/><TextBox Text="{Binding Inspector.Fill, Mode=TwoWay}" /></StackPanel>
+                <local:ColorPalette x:Name="FillPalette" Value="{Binding Inspector.Fill, Mode=TwoWay}" Caption="Заливка"/>
                 <StackPanel IsVisible="{Binding Inspector.IsShape}"><StackPanel Spacing="3"><TextBlock Text="Текст" Classes="label"/><TextBox Text="{Binding Inspector.Text, Mode=TwoWay}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="48"/></StackPanel></StackPanel>
                 <StackPanel Spacing="3"><TextBlock Text="Размер шрифта" Classes="label"/><TextBox Text="{Binding Inspector.FontSize, Mode=TwoWay}" /></StackPanel>
               </StackPanel>
-              <Grid ColumnDefinitions="*,10,*"><Border><StackPanel Spacing="3"><TextBlock Text="Обводка" Classes="label"/><TextBox Text="{Binding Inspector.Stroke, Mode=TwoWay}" /></StackPanel></Border><Border Grid.Column="2"><StackPanel Spacing="3"><TextBlock Text="Толщина" Classes="label"/><TextBox Text="{Binding Inspector.Thickness, Mode=TwoWay}" /></StackPanel></Border></Grid>
-              <StackPanel Spacing="3"><TextBlock Text="Линия" Classes="label"/><ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Inspector.Patterns}" SelectedIndex="{Binding Inspector.Pattern, Mode=TwoWay}"/></StackPanel>
+              <local:ColorPalette x:Name="StrokePalette" Value="{Binding Inspector.Stroke, Mode=TwoWay}" Caption="Обводка"/>
+              <Grid ColumnDefinitions="80,10,*">
+                <StackPanel Spacing="3"><TextBlock Text="Толщина" Classes="label"/><TextBox Text="{Binding Inspector.Thickness, Mode=TwoWay}" /></StackPanel>
+                <StackPanel Grid.Column="2" Spacing="3"><TextBlock Text="Линия" Classes="label"/><ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Inspector.Patterns}" SelectedIndex="{Binding Inspector.Pattern, Mode=TwoWay}"/></StackPanel>
+              </Grid>
               <StackPanel IsVisible="{Binding Inspector.IsLink}" Spacing="9">
                 <StackPanel Spacing="3"><TextBlock Text="Маршрут" Classes="label"/><ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Inspector.Routes}" SelectedIndex="{Binding Inspector.Routing, Mode=TwoWay}"/></StackPanel>
                 <StackPanel Spacing="3"><TextBlock Text="Начало" Classes="label"/><ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Inspector.Heads}" SelectedIndex="{Binding Inspector.Start, Mode=TwoWay}"/></StackPanel>

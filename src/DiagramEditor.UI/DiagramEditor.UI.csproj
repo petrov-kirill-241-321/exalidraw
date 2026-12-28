@@ -5,6 +5,7 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Demos/*.json" />
     <ProjectReference Include="../DiagramEditor.Domain/DiagramEditor.Domain.csproj" />
     <ProjectReference Include="../DiagramEditor.Application/DiagramEditor.Application.csproj" />
     <ProjectReference Include="../DiagramEditor.Infrastructure/DiagramEditor.Infrastructure.csproj" />

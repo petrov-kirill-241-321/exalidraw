@@ -23,6 +23,27 @@ public static class TestApp
 public sealed class WindowTests
 {
     [AvaloniaFact]
+    public async Task DemosOpenAsCleanCopiesAndRespectUnsavedChanges()
+    {
+        var vm = new MainWindowViewModel(confirmDiscard: () => Task.FromResult(false));
+        foreach (var action in new[] { "demo1", "demo2", "demo3" })
+        {
+            var previous = vm.Document;
+            await vm.FileActionAsync(action);
+            Assert.NotSame(previous, vm.Document);
+            Assert.NotEmpty(vm.Document.Elements);
+            Assert.NotEmpty(vm.Document.Connectors);
+            Assert.False(vm.IsDirty);
+            Assert.False(vm.CanUndo);
+        }
+        var edited = vm.Document;
+        vm.Edit("grid");
+        await vm.FileActionAsync("demo1");
+        Assert.Same(edited, vm.Document);
+        Assert.True(vm.IsDirty);
+    }
+
+    [AvaloniaFact]
     public async Task AutosaveRestoresAndCancelledNewKeepsDocument()
     {
         var window = new MainWindow();
@@ -80,11 +101,19 @@ public sealed class WindowTests
             var rect = Assert.IsType<RectangleShape>(Assert.Single(vm.Document.Elements));
             Assert.Equal(0,vm.ToolIndex);
             Assert.NotNull(vm.Inspector);
-            vm.Inspector.Fill = "#FF8822";
+            void Pick(string name, string hex)
+            {
+                var button = window.FindControl<ColorPalette>(name)!.GetVisualDescendants()
+                    .OfType<Button>().Single(b => b.Tag as string == hex);
+                Click(button.TranslatePoint(new Point(10,10),window)!.Value);
+            }
+            Pick("FillPalette", "#FF8822");
+            Pick("StrokePalette", "#255BDA");
             vm.Inspector.Text = "А";
             var apply = window.GetVisualDescendants().OfType<Button>().Single(b => b.Content?.ToString() == "Применить");
             Click(apply.TranslatePoint(new Point(30,14),window)!.Value);
             Assert.Equal(0xFFFF8822u,rect.Style.Fill);
+            Assert.Equal(0xFF255BDAu,rect.Style.Stroke.Color);
             Assert.Equal("А",rect.Text);
             using var frame = window.CaptureRenderedFrame()!;
             using var stream = new MemoryStream();

@@ -69,15 +69,15 @@ public partial class MainWindowViewModel
         finally { if (File.Exists(temp)) File.Delete(temp); }
     }
 
-    private void Replace(DiagramDocument doc,string? file)
+    private void Replace(DiagramDocument doc,string? file,string? demoName = null)
     {
         Tools.Cancel();
         FlushSnapshot();
         Tools = new ToolStateMachine(doc);
         path = file;
-        DocumentName = file == null ? "Без названия" : Path.GetFileName(file);
+        DocumentName = demoName ?? (file == null ? "Без названия" : Path.GetFileName(file));
         lastRevision = savedRevision = null;
-        recovered = file == null && doc.Elements.Count > 0;
+        recovered = file == null && demoName == null && doc.Elements.Count > 0;
         if (doc.Elements.Count > 0) Fit();
         Refresh();
         FocusCanvas?.Invoke();
@@ -89,8 +89,18 @@ public partial class MainWindowViewModel
         try
         {
             Tools.Cancel();
-            if (action is "new" or "open" or "recover" && IsDirty && confirmDiscard != null && !await confirmDiscard())
+            bool demo = action is "demo1" or "demo2" or "demo3";
+            if ((demo || action is "new" or "open" or "recover") && IsDirty && confirmDiscard != null && !await confirmDiscard())
                 return;
+            if (demo)
+            {
+                await using var resource = typeof(MainWindowViewModel).Assembly
+                    .GetManifestResourceStream($"DiagramEditor.UI.Demos.{action}.json")
+                    ?? throw new FileNotFoundException("Демонстрационная схема не найдена.");
+                Replace(await store.LoadAsync(resource), null, $"Демо {action[^1]}");
+                Status = "Пример открыт. Сохраните изменения в свой файл.";
+                return;
+            }
             if (action == "new") { Replace(new(),null); return; }
             if (action is "open" or "recover")
             {

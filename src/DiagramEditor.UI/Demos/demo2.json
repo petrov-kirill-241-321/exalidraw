@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "elements": [
+    {"$type":"rectangle","id":"00000000-0000-4000-8000-000000000001","frame":{"x":258,"y":16,"width":184,"height":68},"cornerRadius":14,"text":"Руководитель","style":{"fill":4292733951}},
+    {"$type":"rectangle","id":"00000000-0000-4000-8000-000000000002","frame":{"x":8,"y":166,"width":184,"height":68},"cornerRadius":14,"text":"Дизайн","style":{"fill":4293780479}},
+    {"$type":"rectangle","id":"00000000-0000-4000-8000-000000000003","frame":{"x":258,"y":166,"width":184,"height":68},"cornerRadius":14,"text":"Разработка","style":{"fill":4291820286}},
+    {"$type":"rectangle","id":"00000000-0000-4000-8000-000000000004","frame":{"x":508,"y":166,"width":184,"height":68},"cornerRadius":14,"text":"Аналитика","style":{"fill":4294898631}},
+    {"$type":"rectangle","id":"00000000-0000-4000-8000-000000000005","frame":{"x":8,"y":316,"width":184,"height":68},"cornerRadius":14,"text":"Интерфейсы","style":{"fill":4293780479}},
+    {"$type":"rectangle","id":"00000000-0000-4000-8000-000000000006","frame":{"x":258,"y":316,"width":184,"height":68},"cornerRadius":14,"text":"Мобильный клиент","style":{"fill":4291820286}},
+    {"$type":"rectangle","id":"00000000-0000-4000-8000-000000000007","frame":{"x":508,"y":316,"width":184,"height":68},"cornerRadius":14,"text":"Метрики","style":{"fill":4294898631}}
+  ],
+  "connectors": [
+    {"source":{"elementId":"00000000-0000-4000-8000-000000000001","side":"Bottom"},"target":{"elementId":"00000000-0000-4000-8000-000000000002","side":"Top"},"routing":"Straight"},
+    {"source":{"elementId":"00000000-0000-4000-8000-000000000001","side":"Bottom"},"target":{"elementId":"00000000-0000-4000-8000-000000000003","side":"Top"},"routing":"Straight"},
+    {"source":{"elementId":"00000000-0000-4000-8000-000000000001","side":"Bottom"},"target":{"elementId":"00000000-0000-4000-8000-000000000004","side":"Top"},"routing":"Straight"},
+    {"source":{"elementId":"00000000-0000-4000-8000-000000000002","side":"Bottom"},"target":{"elementId":"00000000-0000-4000-8000-000000000005","side":"Top"},"routing":"Straight"},
+    {"source":{"elementId":"00000000-0000-4000-8000-000000000003","side":"Bottom"},"target":{"elementId":"00000000-0000-4000-8000-000000000006","side":"Top"},"routing":"Straight"},
+    {"source":{"elementId":"00000000-0000-4000-8000-000000000004","side":"Bottom"},"target":{"elementId":"00000000-0000-4000-8000-000000000007","side":"Top"},"routing":"Straight"}
+  ]
+}
